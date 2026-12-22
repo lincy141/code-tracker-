@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#080d1b" />
+  <title>CodeTrack — Daily Coding Tracker</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="#"><span class="brand-mark">&lt;/&gt;</span><span>Code<span class="blue">Track</span></span></a>
+      <div class="side-label">WORKSPACE</div>
+      <nav>
+        <a class="nav-link active" href="#overview"><span>▦</span> Overview</a>
+        <a class="nav-link" href="#activity"><span>◷</span> Coding activity</a>
+        <a class="nav-link" href="#history"><span>☷</span> My entries</a>
+        <a class="nav-link" href="#goals"><span>◎</span> Goals</a>
+        <a class="nav-link" href="#goalHistory"><span>↺</span> Goal history</a>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="tip-card"><span class="tip-icon">✦</span><b>Small steps count.</b><p>Consistency beats intensity. Keep showing up.</p></div>
+        <div class="connection"><i id="connectionDot"></i><span id="connectionText">Not connected</span></div>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div><div class="eyebrow">YOUR PERSONAL WORKSPACE</div><h1>Daily coding tracker</h1><p class="muted">Track your practice. Build your developer journey.</p></div>
+        <div class="top-actions"><button type="button" class="secondary-btn" id="logoutBtn">Logout</button><span class="today-pill" id="todayLabel"></span><button class="primary-btn" id="addTopBtn">＋ Add coding entry</button></div>
+      </header>
+
+      <section class="welcome-card">
+        <div><div class="eyebrow light">KEEP THE MOMENTUM GOING</div><h2>One day at a time.<br><span>Your skills are adding up.</span></h2><p>Log your practice, celebrate progress, and stay consistent.</p></div>
+        <div class="welcome-art"><div class="code-window"><div class="window-dots"><i></i><i></i><i></i></div><code><span>const</span> progress = <b>dailyPractice</b>;<br><span>while</span> (showingUp) {<br>&nbsp; progress++<br>}</code></div><div class="orbit orbit-one"></div><div class="orbit orbit-two"></div></div>
+      </section>
+
+      <section class="stats-grid" id="overview">
+        <article class="stat-card"><div class="stat-top"><span>Total problems</span><span class="stat-icon blue-bg">⌘</span></div><strong id="totalProblems">0</strong><small>Problems completed</small></article>
+        <article class="stat-card"><div class="stat-top"><span>Coding time</span><span class="stat-icon purple-bg">◷</span></div><strong id="totalHours">0h</strong><small>Total practice time</small></article>
+        <article class="stat-card"><div class="stat-top"><span>Current streak</span><span class="stat-icon orange-bg">♨</span></div><strong id="streak">0 days</strong><small>Consecutive active days</small></article>
+        <article class="stat-card"><div class="stat-top"><span>Active days</span><span class="stat-icon green-bg">✓</span></div><strong id="activeDays">0</strong><small>Days with coding activity</small></article>
+      </section>
+
+      <section class="content-grid">
+        <article class="panel activity-panel" id="activity">
+          <div class="panel-heading"><div><h3>Coding activity</h3><p class="muted">Your practice over the last 12 weeks</p></div><span class="legend"><i></i> Active day</span></div>
+          <div class="heatmap-wrap"><div class="heatmap-months" id="heatmapMonths"></div><div class="heatmap-body"><div class="weekdays"><span>Mon</span><span>Wed</span><span>Fri</span></div><div id="heatmap" class="heatmap"></div></div></div>
+          <div class="heatmap-foot"><span>Less</span><i class="level l0"></i><i class="level l1"></i><i class="level l2"></i><i class="level l3"></i><i class="level l4"></i><span>More</span></div>
+        </article>
+        <article class="panel goals-panel" id="goals">
+          <div class="panel-heading"><div><h3>Daily goals</h3><p class="muted">A little progress every day</p></div><span class="goal-ring" id="goalRing">0%</span></div>
+          <div class="goal-add"><input id="goalInput" placeholder="Type your goal..." maxlength="80" aria-label="New goal"><button type="button" class="primary-btn" id="goalAddBtn">Add</button></div>
+          <div class="goal-list" id="goalList"></div>
+          <p class="goal-note" id="goalNote"></p>
+        </article>
+      </section>
+
+      <section class="panel form-panel" id="newEntry">
+        <div class="panel-heading"><div><h3 id="formTitle">Add coding entry</h3><p class="muted">Record what you practised today.</p></div><span class="required-note">* Required fields</span></div>
+        <form id="entryForm">
+          <input type="hidden" id="entryId">
+          <div class="form-grid">
+            <label>Date *<input type="date" id="entryDate" required></label>
+            <label>Programming language *
+              <select id="language" required><option value="">Choose language</option><option>C</option><option>C++</option><option>Java</option><option>Python</option><option>JavaScript</option><option>HTML & CSS</option><option>SQL</option><option>Other</option></select>
+            </label>
+            <label>Topic practiced *<input id="topic" placeholder="e.g. Loops, Arrays, Functions" required maxlength="100"></label>
+            <label>Platform<input id="platform" placeholder="e.g. LeetCode, HackerRank, Self practice" maxlength="100"></label>
+            <label>Problems solved *<input type="number" id="problems" min="0" max="999" value="0" required></label>
+            <label>Time spent (minutes) *<input type="number" id="minutes" min="0" max="1440" value="60" required></label>
+            <label>Difficulty<select id="difficulty"><option>Easy</option><option selected>Medium</option><option>Hard</option><option>Mixed</option><option>Learning / Revision</option></select></label>
+            <label>Problem links<input id="problemLink" type="url" placeholder="https://... (optional)"></label>
+            <label class="full">What did you learn today? <textarea id="notes" rows="3" placeholder="Write a short note about what you understood, mistakes you fixed, or what to revise next..." maxlength="2000"></textarea></label>
+          </div>
+          <div class="form-actions"><button type="button" class="secondary-btn" id="resetBtn">Clear</button><button type="submit" class="primary-btn" id="saveBtn">Save entry</button></div>
+          <p class="form-message" id="formMessage" aria-live="polite"></p>
+        </form>
+      </section>
+
+      <section class="panel history-panel" id="history">
+        <div class="panel-heading history-heading"><div><h3>Recent coding entries</h3><p class="muted">Review your learning journey.</p></div><div class="filters"><input id="searchInput" placeholder="Search topic..." aria-label="Search topic"><select id="filterLanguage"><option value="">All languages</option><option>C</option><option>C++</option><option>Java</option><option>Python</option><option>JavaScript</option><option>HTML & CSS</option><option>SQL</option><option>Other</option></select></div></div>
+        <div id="entriesList" class="entries-list"><div class="empty-state"><span>⌁</span><b>No entries yet</b><p>Your coding records will appear here after you save your first entry.</p></div></div>
+      </section>
+      <section class="panel history-panel"><h3>Revise today</h3><div id="reviseList"></div></section>
+      <section class="panel history-panel"><h3>Last 7 days</h3><div id="weekly"></div></section>
+      <section class="panel history-panel" id="goalHistory">
+        <div class="panel-heading"><div><h3>Goal history</h3><p class="muted">What you finished each day, with your code.</p></div><div class="filters"><input id="historySearch" placeholder="Search date or goal..." aria-label="Search history"></div></div>
+        <div id="historyList"></div>
+      </section>
+      <dialog id="doneDialog"><form id="doneForm" class="form-grid">
+        <h3 class="full" id="doneTitle"></h3>
+        <label class="full">Language<input id="doneLang" placeholder="e.g. C"></label>
+        <label class="full">What did you do?<textarea id="doneNote" rows="2"></textarea></label>
+        <label class="full">Your code<textarea id="doneCode" rows="10" spellcheck="false"></textarea></label>
+        <p class="full form-message" id="doneMsg"></p>
+        <div class="full form-actions"><button type="button" class="secondary-btn" id="doneCancel">Cancel</button><button type="submit" class="primary-btn" id="doneSave">Save as done</button></div>
+      </form></dialog>
+      <dialog id="loginDialog"><form id="loginForm" class="form-grid">
+        <h3 class="full">Login to CodeTrack</h3>
+        <label class="full">Email<input type="email" id="email" autocomplete="off" required></label>
+        <label class="full">Password<input type="password" id="password" autocomplete="new-password" required minlength="8"></label>
+        <p class="full form-message" id="loginMsg"></p>
+        <button type="submit" class="primary-btn full">Login</button>
+        <button type="button" class="secondary-btn full" id="signupBtn">Create new account</button>
+      </form></dialog>
+      <footer>Built for consistency <span>✦</span> Keep learning, keep building.</footer>
+    </main>
+  </div>
+  <script src="app.js"></script>
+  <script src="goals.js"></script>
+</body>
+</html>
